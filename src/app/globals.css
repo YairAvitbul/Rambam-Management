@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset light — עיצוב המעקב ב־tracker.css */
+* {
+  box-sizing: border-box;
+}

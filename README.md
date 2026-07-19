@@ -1,24 +1,35 @@
 # Rambam Management
 
-מעקב לימוד **משנה תורה (היד החזקה)** — ממשק לסימון פרקים שנלמדו, עם שמירה מקומית והדפסה ל־A4.
+מעקב לימוד **משנה תורה (היד החזקה)** — אפליקציית **Next.js (React)** עם סימון פרקים, שמירה מקומית והדפסה ל־A4.
 
-## הרצה מקומית
-
-פתחו את `index.html` בדפדפן, או הריצו שרת סטטי מתיקיית הפרויקט:
+## פיתוח מקומי
 
 ```bash
-npx serve .
+npm install
+npm run dev
 ```
 
-## פריסה ב־Vercel
+פתחו [http://localhost:3000](http://localhost:3000).
 
-1. חברו את ה־repo ל־[Vercel](https://vercel.com)
-2. Framework Preset: **Other**
-3. Build Command: ריק / ללא
-4. Output Directory: `.` (שורש הפרויקט)
+## בנייה
 
-הקובץ `index.html` הוא נקודת הכניסה; התמונות `ktav_yad.png` ו־`rebbe.png` נמצאות באותה תיקייה.
+```bash
+npm run build
+npm start
+```
 
-## רישיון / קרדיט
+## Vercel
 
-פרויקט אישי של Yair Avitbul.
+חברו את ה־repo `YairAvitbul/Rambam-Management`.  
+Framework: **Next.js** (זוהה אוטומטית).
+
+## מבנה
+
+- `src/app` — App Router
+- `src/components/TrackerApp.tsx` — ממשק המעקב
+- `src/lib/rambam.ts` — נתוני הספרים ולוגיקת מפתחות
+- `public/` — תמונות להדפסה
+
+## המשך מתוכנן
+
+התחברות (Google), שמירה לפי משתמש, וכמה לומדים תחת חשבון.

@@ -1,0 +1,980 @@
+﻿:root {
+      --ink: #1c1408;
+      --gold: #7a5c1e;
+      --gold-light: #a07830;
+      --bg: #f7f1e8;
+      --bg2: #ede4d4;
+      --bg3: #e4d9c8;
+      --border: #c8b89a;
+      --muted: #9a8570;
+      --green-dark: #0f5132;
+      --green-mid: #166b41;
+      --green-light: #1e8050;
+      --chk-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath stroke='%230f5132' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' d='M 3.5 10.5 L 8.2 15.2 L 16.5 4.8'/%3E%3C/svg%3E");
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Frank Ruhl Libre', serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold);
+      position: relative;
+    }
+
+    header::before {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 8px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.01em;
+    }
+
+    .sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 300;
+    }
+
+    .page1-header .sub2 {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 300;
+    }
+
+    /* ===== PRINT BUTTON ===== */
+    .print-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 10px auto 14px;
+      padding: 7px 22px;
+      background: var(--gold);
+      color: white;
+      border: none;
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      letter-spacing: 0.02em;
+    }
+
+    .print-btn:hover { background: var(--ink); }
+
+    /* ===== GRID ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    /* ===== BOOK ===== */
+    .book {
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      background: var(--bg);
+      transition: background 0.1s;
+    }
+
+    .book:nth-child(2n+1) { border-left: none; }
+    .book:nth-last-child(-n+2) { border-bottom: none; }
+
+    /* alternating subtle background */
+    .book:nth-child(4n+1),
+    .book:nth-child(4n+2) { background: var(--bg); }
+    .book:nth-child(4n+3),
+    .book:nth-child(4n) { background: #f2ece0; }
+
+    .book-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.32rem;
+      padding-bottom: 0.22rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .book-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex: 1;
+      min-width: 0;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .book-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .book-act-btn {
+      font-family: inherit;
+      font-size: 0.6rem;
+      padding: 0.14rem 0.36rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: var(--bg2);
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.12s;
+    }
+
+    .book-act-btn:hover {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* ===== TOPIC ROW ===== */
+    .topic {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.3rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .topic-name {
+      min-width: 6.8rem;
+      width: 6.8rem;
+      font-size: 0.7rem;
+      color: var(--ink);
+      line-height: 1.3;
+      padding-top: 0.06rem;
+      font-weight: 400;
+    }
+
+    .cnt {
+      color: var(--muted);
+      font-size: 0.62rem;
+      font-weight: 300;
+    }
+
+    /* ===== BOXES ===== */
+    .boxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.11rem;
+      align-items: flex-start;
+    }
+
+    .box {
+      width: 1.08rem;
+      height: 1.08rem;
+      border: 0.75px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.5rem;
+      color: var(--muted);
+      background: white;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      line-height: 1;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.08s ease, border-color 0.1s;
+      isolation: isolate;
+    }
+
+    .box-label {
+      position: relative;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .box:hover {
+      border-color: var(--gold-light);
+      color: var(--ink);
+    }
+
+    .box:active { transform: scale(0.9); }
+
+    .box:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* ===== LEARNED BOX ===== */
+    .box-check {
+      display: none;
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 0.55rem;
+      height: 0.55rem;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .box-check svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .box.learned {
+      position: relative;
+      background: #dff0e8;
+      border: 1px solid #0f5132;
+    }
+
+    .box.learned .box-check {
+      display: block;
+    }
+
+    .box-label {
+      position: relative;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .box.learned .box-label {
+      color: var(--muted);
+    }
+
+    .gap { width: 0.18rem; }
+
+    /* ===== PROGRESS BAR (screen only) ===== */
+    .book-progress {
+      height: 2px;
+      background: var(--bg3);
+      border-radius: 1px;
+      margin-bottom: 0.32rem;
+      overflow: hidden;
+    }
+
+    .book-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-dark), var(--green-light));
+      border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+
+    .page2-header { display: none; }
+
+    /* ===== FOOTERS ===== */
+    .page-footer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.6rem 0.5rem 0;
+      direction: rtl;
+    }
+
+    .footer-img {
+      height: 3cm;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 2px;
+    }
+
+    .footer-img-ktav {
+      border: 1px solid var(--border);
+    }
+
+    .footer-quote {
+      flex: 1;
+      font-size: 0.72rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .footer-quote p + p {
+      margin-top: 0.4rem;
+      color: var(--muted);
+      font-size: 0.67rem;
+    }
+
+    .footer-source {
+      color: var(--muted);
+    }
+
+    /* בסקרין — הפוטרים גלויים */
+    .page1-footer { margin-top: 0.6rem; }
+
+    .page2-footer {
+      margin-top: 0.6rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .footer-img-rebbe {
+      max-height: 8cm;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    /* ===== SCREEN ONLY — ממשק אפליקציה (הדפסה לא מושפעת) ===== */
+    @media screen {
+      :root {
+        --app-bg: #f3efe6;
+        --app-surface: #fffcf7;
+        --app-ink: #1a1510;
+        --app-muted: #7a6a58;
+        --app-line: #e0d5c4;
+        --app-accent: #1a6b45;
+        --app-accent-soft: #e7f3ec;
+      }
+
+      body {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 0 4rem;
+        font-size: 17px;
+        background:
+          radial-gradient(1200px 500px at 100% -10%, #e8f0e9 0%, transparent 55%),
+          radial-gradient(900px 400px at -10% 20%, #f0e6d4 0%, transparent 50%),
+          var(--app-bg);
+        color: var(--app-ink);
+      }
+
+      /* כותרת ההדפסה מוסתרת — יש סרגל אפליקציה */
+      body > header,
+      body > .print-btn {
+        display: none !important;
+      }
+
+      .app-toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 1.5rem;
+        background: rgba(255, 252, 247, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--app-line);
+      }
+
+      .app-toolbar-text {
+        min-width: 0;
+      }
+
+      .app-toolbar-kicker {
+        font-size: 0.75rem;
+        color: var(--app-muted);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+      }
+
+      .app-toolbar-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--app-ink);
+        line-height: 1.25;
+        margin-top: 0.1rem;
+      }
+
+      .app-toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-shrink: 0;
+      }
+
+      .app-progress-pill {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.15rem;
+        min-width: 4.5rem;
+      }
+
+      .app-progress-pill strong {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--app-accent);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .app-progress-pill span {
+        font-size: 0.7rem;
+        color: var(--app-muted);
+      }
+
+      .app-print-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.45rem 0.75rem;
+        border: 1px solid var(--app-line);
+        border-radius: 999px;
+        background: var(--app-surface);
+        color: var(--app-ink);
+        font-family: inherit;
+        font-size: 0.82rem;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .app-print-btn:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      .app-main {
+        padding: 1.25rem 1.5rem 0;
+      }
+
+      .app-intro {
+        margin-bottom: 1.1rem;
+        color: var(--app-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      /* רשימת ספרים — עמודה אחת, לא לוח הדפסה */
+      .grid,
+      .grid2-wrapper .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        border: none;
+        background: transparent;
+        overflow: visible;
+      }
+
+      .grid2-wrapper {
+        margin-top: 0.7rem;
+      }
+
+      .page2-header {
+        display: none !important;
+      }
+
+      .book {
+        border: 1px solid var(--app-line);
+        border-radius: 14px;
+        background: var(--app-surface);
+        padding: 0;
+        overflow: hidden;
+        box-shadow: 0 1px 0 rgba(26, 21, 16, 0.04);
+      }
+
+      .book:nth-child(2n+1),
+      .book:nth-last-child(-n+2),
+      .book:nth-child(4n+1),
+      .book:nth-child(4n+2),
+      .book:nth-child(4n+3),
+      .book:nth-child(4n) {
+        border-left: 1px solid var(--app-line);
+        border-bottom: 1px solid var(--app-line);
+        background: var(--app-surface);
+      }
+
+      .book-summary {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "title chev"
+          "meta chev"
+          "bar bar";
+        gap: 0.35rem 0.75rem;
+        width: 100%;
+        padding: 0.95rem 1rem;
+        border: none;
+        background: transparent;
+        font: inherit;
+        color: inherit;
+        text-align: right;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .book-summary:hover {
+        background: #faf6ef;
+      }
+
+      .book-summary .book-title {
+        grid-area: title;
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: var(--app-ink);
+        margin: 0;
+        padding: 0;
+        border: none;
+      }
+
+      .book-meta {
+        grid-area: meta;
+        font-size: 0.82rem;
+        color: var(--app-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .book-chevron {
+        grid-area: chev;
+        align-self: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 999px;
+        background: var(--app-bg);
+        color: var(--app-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.18s ease;
+      }
+
+      .book.is-open .book-chevron {
+        transform: rotate(180deg);
+        background: var(--app-accent-soft);
+        color: var(--app-accent);
+      }
+
+      .book-progress {
+        grid-area: bar;
+        height: 6px;
+        margin: 0.35rem 0 0;
+        background: var(--app-bg);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+
+      .book-progress-fill {
+        background: linear-gradient(90deg, #145c3a, #2a9a62);
+        border-radius: 99px;
+      }
+
+      .book-body {
+        display: none;
+        padding: 0 1rem 1rem;
+        border-top: 1px solid var(--app-line);
+      }
+
+      .book.is-open .book-body {
+        display: block;
+      }
+
+      .book-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin: 0.85rem 0 0.9rem;
+        justify-content: flex-start;
+      }
+
+      .book-title-row {
+        border: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .book-title-row .book-title {
+        display: none;
+      }
+
+      .book-act-btn {
+        font-size: 0.82rem;
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid var(--app-line);
+        background: var(--app-bg);
+        color: var(--app-ink);
+      }
+
+      .book-act-btn:hover {
+        background: var(--app-accent);
+        border-color: var(--app-accent);
+        color: #fff;
+      }
+
+      .topic {
+        display: block;
+        margin-bottom: 1rem;
+      }
+
+      .topic:last-child {
+        margin-bottom: 0.25rem;
+      }
+
+      .topic-name {
+        width: auto;
+        min-width: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--app-ink);
+        margin-bottom: 0.45rem;
+        padding: 0;
+      }
+
+      .cnt {
+        font-size: 0.8rem;
+        font-weight: 400;
+        color: var(--app-muted);
+      }
+
+      .boxes {
+        gap: 0.4rem;
+      }
+
+      .gap {
+        display: none;
+      }
+
+      .box {
+        width: 2.35rem;
+        height: 2.35rem;
+        border-radius: 10px;
+        border: 1.5px solid var(--app-line);
+        background: #fff;
+        font-size: 0.95rem;
+        color: var(--app-muted);
+        box-shadow: 0 1px 0 rgba(26, 21, 16, 0.03);
+      }
+
+      .box-label {
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
+      .box:hover {
+        border-color: var(--app-accent);
+        color: var(--app-ink);
+        transform: translateY(-1px);
+      }
+
+      .box.learned {
+        background: var(--app-accent-soft);
+        border-color: var(--app-accent);
+        color: var(--app-accent);
+      }
+
+      .box.learned .box-label {
+        color: var(--app-accent);
+        font-weight: 700;
+      }
+
+      .box-check {
+        top: -5px;
+        right: -5px;
+        width: 0.9rem;
+        height: 0.9rem;
+      }
+
+      /* ציטוט ותמונות — בסוף, משניים */
+      .page-footer {
+        margin: 1.5rem 1.5rem 0;
+        padding: 1.1rem;
+        border: 1px solid var(--app-line);
+        border-radius: 14px;
+        background: var(--app-surface);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.9rem;
+      }
+
+      .footer-quote {
+        font-size: 0.92rem;
+        line-height: 1.65;
+        color: var(--app-ink);
+        order: 2;
+      }
+
+      .footer-quote p + p {
+        font-size: 0.84rem;
+        margin-top: 0.5rem;
+      }
+
+      .footer-img {
+        height: auto;
+        max-height: 160px;
+        width: 100%;
+        object-fit: contain;
+        order: 1;
+        border-radius: 8px;
+      }
+
+      .page2-footer {
+        margin: 0.85rem 1.5rem 0;
+        padding: 0.75rem;
+        border: 1px solid var(--app-line);
+        border-radius: 14px;
+        background: var(--app-surface);
+      }
+
+      .footer-img-rebbe {
+        max-height: 220px;
+        max-width: 100%;
+        border-radius: 8px;
+      }
+    }
+
+    /* ===== PRINT ===== */
+    @media print {
+      /*
+        שוליים שהוגדרו ידנית: עליון 4mm · צדדים 10mm · תחתון 7mm.
+        padding על body חל בעיקר על עמוד 1 — לכן עמוד 2 מקבל את אותן מידות
+        דרך padding על .grid2-wrapper. עם שוליים «ללא» בדפדפן: @page margin 0.
+      */
+      /*
+        רקע בז׳ = גרפיקת רקע (בלי print-color-adjust: exact).
+        כשמבטלים «גרפיקת רקע» בהדפסה — נשאר אותו דף על רקע לבן.
+        סימון הפרקים (העיגול הממולא) נשאר תמיד.
+      */
+      @page { size: A4; margin: 0; }
+
+      /* רכיבי ממשק המסך — לא בהדפסה */
+      .app-toolbar,
+      .app-intro,
+      .book-summary {
+        display: none !important;
+      }
+
+      .book-body {
+        display: block !important;
+        padding: 0 !important;
+        border: none !important;
+      }
+
+      html {
+        font-size: 15px;
+        background: #f9f7f0;
+      }
+
+      body {
+        margin: 0;
+        padding: 0 10mm; /* צדדים — לשני העמודים */
+        background: #f9f7f0;
+      }
+
+      /* Chrome לעתים צובע רקע body רק בעמוד 1 */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: #f9f7f0;
+      }
+
+      /* עמוד 1 — שוליים עליון (בלי padding-bottom על הפוטר — זה דחף את הכתי״ק) */
+      header {
+        padding-top: 4mm;
+      }
+
+      .page1-footer {
+        margin-top: 0.25rem !important;
+        padding: 0.2rem 0 0 !important;
+        /* העדף להישאר בעמוד א׳ עם הטבלה (בלי להגדיל את גובה הבלוק) */
+        break-before: avoid-page;
+        page-break-before: avoid;
+      }
+
+      .page1-footer .footer-img {
+        height: 2.6cm;
+      }
+
+      .grid2-wrapper {
+        break-before: page;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        box-sizing: border-box;
+        background: #f9f7f0;
+        /* אותן מידות כמו עמוד 1: עליון 4mm · תחתון 7mm (הצדדים מ־body) */
+        padding: 4mm 0 7mm;
+        min-height: 297mm;
+      }
+
+      .grid2-wrapper .page2-header {
+        flex: 0 0 auto;
+        margin-top: 0;
+        padding-top: 0;
+      }
+
+      .grid2-wrapper #app2 {
+        flex: 0 0 auto;
+        break-after: avoid-page;
+        page-break-after: avoid;
+      }
+
+      .print-btn { display: none; }
+      .book-progress { display: none; }
+
+      /* גריד: רקע כמו הדף, ריווח קטן בין מסגרות מרובעות (לא “כרטיסיות” לבנות) */
+      .grid {
+        gap: 0.4rem;
+        padding: 0.35rem;
+        border: none;
+        border-radius: 0;
+        background: #f9f7f0;
+        overflow: visible;
+      }
+
+      .book {
+        border: 1px solid #a69072 !important;
+        border-radius: 5px !important;
+        background: #f9f7f0;
+      }
+
+      /* ביטול כללי המסך: גבול מלא ורקע אחיד לכל ספר */
+      .book:nth-child(2n+1) {
+        border-left: 1px solid #a69072 !important;
+      }
+
+      .book:nth-last-child(-n+2) {
+        border-bottom: 1px solid #a69072 !important;
+      }
+
+      .book:nth-child(4n+3),
+      .book:nth-child(4n) {
+        background: #f9f7f0;
+      }
+
+      .book-title { color: #5a3e10; }
+
+      .book-title-row { border-bottom-color: #ccc; }
+
+      .book-actions { display: none; }
+
+      .box {
+        background: white;
+        border-color: #999;
+        color: #999;
+        position: relative;
+      }
+
+      /* בהדפסה — משבצת רגילה, עיגול קטן בפינה */
+      .box.learned {
+        background: white;
+        border: 0.75px solid #999 !important;
+        box-shadow: none !important;
+      }
+
+      /* הסתר את ה-badge של המסך */
+      .box.learned .box-check {
+        display: none !important;
+      }
+
+      .box.learned .box-label {
+        color: #999 !important;
+        text-shadow: none !important;
+      }
+
+      /* עיגול ממולא — נשאר גם בלי גרפיקת רקע (סימון נלמד) */
+      .box.learned::before {
+        content: '';
+        position: absolute;
+        top: 1.5px;
+        right: 1.5px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #333 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* עיגול ריק — מסגרת בלבד (בלי רקע כפוי) */
+      .box::before {
+        content: '';
+        position: absolute;
+        top: 1.5px;
+        right: 1.5px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        border: 0.75px solid #bbb;
+        background: transparent;
+      }
+
+      h1 { color: #5a3e10; }
+
+      .sub, .cnt { color: #888; }
+
+      .page2-header {
+        display: block;
+        text-align: center;
+        padding-bottom: 7px;
+        margin-bottom: 10px;
+        border-bottom: 2px solid #7a5c1e;
+      }
+
+      .page2-header h2 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #5a3e10;
+      }
+
+      .page2-header .sub2 {
+        font-size: 0.82rem;
+        color: #888;
+        margin-top: 2px;
+        font-weight: 300;
+      }
+
+      .page1-header .sub2 {
+        font-size: 0.82rem;
+        color: #888;
+        margin-top: 2px;
+        font-weight: 300;
+      }
+
+      .page2-footer {
+        flex: 1 1 0;
+        min-height: 0;
+        position: relative;
+        margin-top: 0.35rem !important;
+        padding: 0 !important;
+        break-before: avoid-page;
+        page-break-before: avoid;
+      }
+
+      .footer-img-rebbe {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0 !important;
+        object-fit: contain;
+        object-position: center bottom;
+        border-radius: 0;
+      }
+
+      header::before { display: none; }
+    }
