@@ -35,12 +35,36 @@ function ChevronIcon() {
 
 function CheckBadge() {
   return (
-    <span className="box-check" aria-hidden>
-      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="10" cy="10" r="9" fill="#0f5132" />
-        <path stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" d="M 4.5 10.5 L 8.5 14.5 L 15.5 5.5" />
-      </svg>
-    </span>
+    <>
+      <span className="box-check" aria-hidden>
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="10" r="9" fill="#0f5132" />
+          <path
+            stroke="white"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M 4.5 10.5 L 8.5 14.5 L 15.5 5.5"
+          />
+        </svg>
+      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className="box-check-print-inactive"
+        src="/checkbox-inactive.png"
+        alt=""
+        aria-hidden
+        draggable={false}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className="box-check-print"
+        src="/checkbox-active.png"
+        alt=""
+        aria-hidden
+        draggable={false}
+      />
+    </>
   );
 }
 
@@ -71,28 +95,26 @@ function BookSection({
 
   return (
     <div className={`book${open ? " is-open" : ""}`}>
-      <button
-        type="button"
+      <div
         className="book-summary"
+        role="button"
+        tabIndex={0}
         aria-expanded={open}
         onClick={onToggleOpen}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onToggleOpen();
+          }
+        }}
       >
         <div className="book-title">{book.title}</div>
-        <div className="book-meta">
-          {done} / {total} פרקים
-        </div>
-        <span className="book-chevron">
-          <ChevronIcon />
-        </span>
-        <div className="book-progress">
-          <div className="book-progress-fill" style={{ width: `${pct}%` }} />
-        </div>
-      </button>
-
-      <div className="book-body">
-        <div className="book-title-row">
-          <div className="book-title">{book.title}</div>
-          <div className="book-actions">
+        {open ? (
+          <div
+            className="book-actions book-actions--head"
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+          >
             <button
               type="button"
               className="book-act-btn"
@@ -110,38 +132,94 @@ function BookSection({
               בטל סימון
             </button>
           </div>
+        ) : null}
+        <div className="book-meta">
+          {done} / {total} פרקים
+        </div>
+        <span className="book-chevron">
+          <ChevronIcon />
+        </span>
+        <div className="book-progress">
+          <div className="book-progress-fill" style={{ width: `${pct}%` }} />
+        </div>
+      </div>
+
+      <div className="book-body">
+        <div className="book-body-inner">
+        <div className="book-title-row">
+          <div className="book-title">{book.title}</div>
         </div>
 
-        {book.topics.map(([name, count], topicIdx) => (
-          <div className="topic" key={`${bookIdx}-${topicIdx}`}>
-            <div className="topic-name">
-              {name} <span className="cnt">({count})</span>
+        {book.topics.map((topic, topicIdx) => {
+          const { name, count, units } = topic;
+          const topicKeys = Array.from({ length: count }, (_, i) =>
+            chapterKey(bookIdx, topicIdx, i + 1),
+          );
+          const topicDone = topicKeys.filter((k) => learned.has(k)).length;
+          const allOn = topicDone === count && count > 0;
+          const someOn = topicDone > 0 && !allOn;
+          const unitWord = units ? "שיעורי" : "פרקי";
+
+          return (
+          <div className={`topic${units ? " topic--units" : ""}`} key={`${bookIdx}-${topicIdx}`}>
+            <div className="topic-heading">
+              <div className="topic-name">
+                {name}{" "}
+                <span className="cnt">({count})</span>
+                <button
+                  type="button"
+                  className={`topic-check${allOn ? " is-checked" : ""}${someOn ? " is-partial" : ""}`}
+                  aria-label={
+                    allOn
+                      ? `בטל סימון לכל ${unitWord} ${name}`
+                      : `סמן את כל ${unitWord} ${name}`
+                  }
+                  aria-checked={allOn ? "true" : someOn ? "mixed" : "false"}
+                  role="checkbox"
+                  onClick={() => onSetBook(topicKeys, !allOn)}
+                />
+              </div>
             </div>
             <div className="boxes">
               {Array.from({ length: count }, (_, i) => {
                 const ch = i + 1;
-                const heb = toHeb(ch);
+                const unit = units?.[i];
+                const label = unit?.short ?? toHeb(ch);
+                const full = unit?.full ?? `פרק ${label}`;
                 const key = chapterKey(bookIdx, topicIdx, ch);
                 const on = learned.has(key);
                 return (
                   <span key={key} style={{ display: "contents" }}>
                     <button
                       type="button"
-                      className={`box${on ? " learned" : ""}`}
+                      className={`box${on ? " learned" : ""}${unit ? " box--label" : ""}`}
                       aria-pressed={on}
-                      aria-label={`${name} · פרק ${heb}${on ? " — נלמד" : " — לא נלמד"}`}
+                      aria-label={`${name} · ${full}${on ? " — נלמד" : " — לא נלמד"}`}
+                      title={unit ? full : undefined}
                       onClick={() => onToggleChapter(key)}
                     >
                       <CheckBadge />
-                      <span className="box-label">{heb}</span>
+                      <span className="box-label">{label}</span>
                     </button>
-                    {ch % 10 === 0 && ch !== count ? <span className="gap" /> : null}
                   </span>
                 );
               })}
             </div>
+            {units ? (
+              <div className="topic-legend">
+                {units
+                  .filter((u) => u.short !== u.full)
+                  .map((u) => (
+                    <span key={u.short}>
+                      <strong>{u.short}</strong> = {u.full}
+                    </span>
+                  ))}
+              </div>
+            ) : null}
           </div>
-        ))}
+          );
+        })}
+        </div>
       </div>
     </div>
   );
@@ -231,6 +309,30 @@ export default function TrackerApp() {
         הדפסה
       </button>
 
+      {/* מסך בלבד — כתי״ק / תמונת הרבי Sticky בצדדים */}
+      <aside className="side-panel side-panel--ktav" aria-label="כתב יד">
+        <div className="side-panel-sticky">
+          <Image
+            src="/ktav_yad.png"
+            alt="כתב יד הרבי"
+            width={280}
+            height={360}
+            className="side-panel-img"
+          />
+        </div>
+      </aside>
+      <aside className="side-panel side-panel--rebbe" aria-label="תמונת הרבי">
+        <div className="side-panel-sticky">
+          <Image
+            src="/rebbe.png"
+            alt="הרבי"
+            width={320}
+            height={220}
+            className="side-panel-img side-panel-img--rebbe"
+          />
+        </div>
+      </aside>
+
       <div className="app-main">
         <p className="app-intro">
           בחרו ספר, סמנו פרקים שלמדתם — ההתקדמות נשמרת במחשב. ההדפסה זמינה מהכפתור למעלה.
@@ -268,6 +370,8 @@ export default function TrackerApp() {
             className="footer-img footer-img-ktav"
             width={420}
             height={280}
+            unoptimized
+            priority
           />
         </div>
 
@@ -301,6 +405,8 @@ export default function TrackerApp() {
               className="footer-img-rebbe"
               width={900}
               height={500}
+              unoptimized
+              priority
             />
           </div>
         </div>
